@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose_Crochet - Handmade with Love</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff8f5;color:#333}
+  html{scroll-behavior:smooth}
+  nav{position:sticky;top:0;z-index:100;background:white;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;box-shadow:0 2px 10px rgba(0,0,0,.08);flex-wrap:nowrap;gap:10px}
+  nav .logo{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800;color:#c65d7b;white-space:nowrap}
+  nav .logo img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #c65d7b}
+  nav .links{display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center}
+  nav .links a{margin:0 7px;text-decoration:none;color:#333;font-weight:600;font-size:13px}
+  nav .links a:hover{color:#c65d7b}
+  .cart-btn{background:#333;color:white;padding:9px 14px;border-radius:25px;cursor:pointer;font-weight:700;border:none;white-space:nowrap;font-size:13px}
+  @media(max-width:1100px){ nav .links a{margin:0 5px;font-size:12px} .cart-btn{padding:8px 12px;font-size:12px} nav .logo{font-size:17px} }
+  @media(max-width:700px){
+    nav{flex-wrap:wrap; padding-bottom:5px}
+    nav .links{display:flex; order:3; width:100%; overflow-x:auto; justify-content:flex-start; padding-top:8px; padding-bottom:5px; scrollbar-width:none}
+    nav .links a{font-size:12px; margin:0 8px; white-space:nowrap}
+    nav .links::-webkit-scrollbar{display:none}
+  }
+  .hero{background:linear-gradient(135deg,#c65d7b,#e89aae);color:white;text-align:center;padding:60px 20px}
+  .hero img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid white}
+  .hero h1{font-size:42px;line-height:1.2;margin-top:15px}
+  .hero p{margin:15px 0;font-size:17px}
+  .hero-btn{background:white;color:#c65d7b;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:800;display:inline-block;margin:5px}
+  .hero-btn2{background:#333;color:white;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:800;display:inline-block;margin:5px}
+  .top-contact{background:#a94a64;color:white;text-align:center;padding:9px;font-size:13px}
+  .top-contact a{color:white}
+  .container{max-width:1150px;margin:auto;padding:20px}
+  .section-title{text-align:center;font-size:28px;margin:30px 0 10px;color:#c65d7b}
+  .section-sub{text-align:center;color:#888;margin-bottom:20px}
+  .cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+  .cats button{padding:9px 18px;border:1px solid #c65d7b;background:white;color:#c65d7b;border-radius:25px;cursor:pointer;font-weight:600}
+  .cats button.active,.cats button:hover{background:#c65d7b;color:white}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+  .card img{width:100%;height:280px;object-fit:cover}
+  .card-body{padding:15px;text-align:center}
+  .price{color:#c65d7b;font-weight:700;font-size:18px;margin:8px 0}
+  .btn{background:#25D366;color:white;padding:9px 14px;border-radius:25px;border:none;cursor:pointer;font-weight:600;margin:3px}
+  .btn2{background:#c65d7b}
+  .box{background:white;border-radius:16px;padding:30px;box-shadow:0 4px 15px rgba(0,0,0,.06);margin:20px 0;line-height:1.8}
+  .box h2{color:#c65d7b;margin-bottom:10px}
+  .box input,.box textarea,.box select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+  @media(max-width:700px){.two-col{grid-template-columns:1fr} .hero h1{font-size:30px}}
+  #cartDrawer{position:fixed;top:0;right:-400px;width:360px;max-width:92%;height:100%;background:white;box-shadow:-5px 0 20px rgba(0,0,0,.2);z-index:1000;padding:20px;transition:.3s;overflow-y:auto}
+  #cartDrawer.open{right:0}
+  #cartDrawer input,#cartDrawer select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+  .cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+  .notice{background:#fff3cd;border:1px solid #ffe69c;padding:12px;border-radius:10px;font-size:13px;margin:10px 0;line-height:1.6}
+  footer{background:#333;color:white;text-align:center;padding:30px 15px;line-height:1.9}
+  footer img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #ffb3c6}
+  footer a{color:#ffb3c6;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="top-contact">Advance Payment Only | WhatsApp: +92 321 1223694 | Email: rosecrochet01@gmail.com</div>
+
+<nav>
+  <div class="logo"><img src="https://scontent.cdninstagram.com/v/t51.2885-19/251938320_1583435765325657_5881309360928456026_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ig_cache_key=GBBGBA9ZH1FeIKAFAFr9UQi0m55RbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=-VoxIfZcom4Q7kNvwFdl7f6&_nc_oc=AdpNJ--HCdVI6PFQBumXZWB9bs-X-ykccAHbCUz4e68nsp2R3cJGVa1xY_B40EUXPCXNVgj90ZlmvmoFVHByP-DM&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUIb5J3MshZyww1Lr5oZ_zRERgbowZCPXoz7Nwdn1Kdgw&oe=6B24C473" alt="Logo"> Rose_Crochet</div>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About Us</a>
+    <a href="#custom">Custom Order</a>
+    <a href="#request">Request Any Item</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</nav>
+
+<section id="home" class="hero">
+  <img src="https://scontent.cdninstagram.com/v/t51.2885-19/251938320_1583435765325657_5881309360928456026_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ig_cache_key=GBBGBA9ZH1FeIKAFAFr9UQi0m55RbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=-VoxIfZcom4Q7kNvwFdl7f6&_nc_oc=AdpNJ--HCdVI6PFQBumXZWB9bs-X-ykccAHbCUz4e68nsp2R3cJGVa1xY_B40EUXPCXNVgj90ZlmvmoFVHByP-DM&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUIb5J3MshZyww1Lr5oZ_zRERgbowZCPXoz7Nwdn1Kdgw&oe=6B24C473" alt="Logo">
+  <h1>Handmade with Love<br>Unique Crochet for You</h1>
+  <p>Soft Shawls, Sweaters, Baby Sets, Bags & Gifts - Made by Hand in Pakistan</p>
+  <a href="#shop" class="hero-btn">Shop Now ↓</a>
+  <a href="#request" class="hero-btn2">Request Any Crochet Item</a>
+  <p style="margin-top:15px;font-size:13px">⭐ 100% Handmade | ⭐ Advance Payment Only | ⭐ Delivery All Over Pakistan</p>
+</section>
+
+<div class="container" id="shop">
+  <h2 class="section-title">Our Collection</h2>
+  <p class="section-sub">Choose your favourite handmade piece</p>
+  <div class="cats">
+    <button class="active" onclick="filterCat('All',this)">All</button>
+    <button onclick="filterCat('Shawls',this)">Shawls</button>
+    <button onclick="filterCat('Sweaters',this)">Sweaters</button>
+    <button onclick="filterCat('Baby',this)">Baby</button>
+    <button onclick="filterCat('Bags',this)">Bags</button>
+    <button onclick="filterCat('Accessories',this)">Accessories</button>
+  </div>
+  <div class="grid" id="products"></div>
+  <div class="notice">💳 <b>Payment Policy:</b> All orders are on <b>Advance Payment</b>. After you place your order, we will share payment details on WhatsApp. Your order making will start only after payment confirmation.</div>
+</div>
+
+<div class="container" id="about">
+  <div class="box">
+    <h2>About Us - Our Story</h2>
+    <p>Welcome to <b>Rose_Crochet</b>! We are a small handmade brand from Pakistan.</p>
+    <p>Every single piece is made by hand with soft wool and lots of love. No machine, no factory. Just hands, heart and hours of work.</p>
+    <p><b>Why choose us?</b><br>✔ 100% Handmade & Premium Wool<br>✔ Custom Colour, Size & Design Available<br>✔ Advance Payment - Secure & Simple<br>✔ Delivery All Over Pakistan</p>
+  </div>
+</div>
+
+<div class="container" id="custom">
+  <div class="box" style="background:#fff0f4">
+    <h2>Want Something Customized?</h2>
+    <p>Choose your own Colour, Size & Design for any product above. We will make it specially for you!</p>
+    <p>Custom Orders take 5-10 days. <b>Advance payment required.</b></p>
+    <a href="https://wa.me/923211223694?text=Hi! I want a Custom Order. Colour: , Size: , Design:" target="_blank" class="btn" style="padding:12px 25px;font-size:16px;text-decoration:none;display:inline-block">Send Custom Order Request on WhatsApp</a>
+  </div>
+</div>
+
+<div class="container" id="request">
+  <div class="box" style="border:2px dashed #c65d7b;background:#fff8fb">
+    <h2>✨ Can't Find What You're Looking For?</h2>
+    <p>Don't worry! We can make <b>ANY</b> crochet item for you - even if it's not listed on our website.</p>
+    <p>For Example: Teddy Bear, Flower Bouquet, Keychain, Bag, Sweater, Blanket, Doll, Coaster, Cap, Top, Dress, or anything you saw on Pinterest / Instagram!</p>
+    <p><b>How it works:</b><br>1. Fill this form below<br>2. We will reply on WhatsApp with price & delivery time<br>3. After advance payment confirmation, we will start making it just for you!</p>
+    <hr style="margin:15px 0;border:1px solid #eee">
+    <h3>Request Any Crochet Item</h3>
+    <div class="two-col">
+      <input id="rName" placeholder="Your Full Name *">
+      <input id="rPhone" placeholder="Your Phone Number *">
+    </div>
+    <input id="rItem" placeholder="What do you want us to make? E.g. Crochet Teddy Bear, Sunflower Bag *">
+    <div class="two-col">
+      <select id="rColor"><option value="">Select Colour Preference</option><option>Same as Picture</option><option>Pink</option><option>White / Cream</option><option>Red</option><option>Blue</option><option>Brown</option><option>Custom - I will tell on WhatsApp</option></select>
+      <select id="rSize"><option value="">Select Size</option><option>Small</option><option>Medium</option><option>Large</option><option>Baby Size</option><option>Adult Size</option><option>Not Sure</option></select>
+    </div>
+    <input id="rLink" placeholder="Paste Pinterest / Instagram Link of Design (Optional)">
+    <input id="rBudget" placeholder="Your Budget (Optional) E.g. Rs. 3000">
+    <textarea id="rDetails" rows="3" placeholder="Tell us more details... Colour, size, for whom is it? Gift? Any special design?"></textarea>
+    <button class="btn" style="padding:14px 25px;font-size:16px;width:100%" onclick="sendRequest()">Send Request on WhatsApp</button>
+    <p style="font-size:13px;color:#888;text-align:center">No advance needed to ask. We will first confirm price, then you decide.</p>
+  </div>
+</div>
+
+<div class="container" id="reviews">
+  <h2 class="section-title">Happy Customers ❤️</h2>
+  <p class="section-sub">Real reviews from our lovely customers</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px">
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★★</div>
+      <p style="font-size:14px;margin:8px 0">"Rose Shawl order kiya tha, quality boht achi thi. Colour bilkul picture jaisa tha. Highly recommended!"</p>
+      <b>Ayesha Khan</b><br><small style="color:#888">Lahore • Rose Shawl</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★★</div>
+      <p style="font-size:14px;margin:8px 0">"Baby Blanket Set boht soft hai, baby ke liye perfect hai. Packing bhi boht pyari ki hui thi. Thank you!"</p>
+      <b>Fatima Zahra</b><br><small style="color:#888">Karachi • Baby Blanket Set</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★★</div>
+      <p style="font-size:14px;margin:8px 0">"Maine apni beti ke liye custom teddy bear banwaya tha. Itna cute bana ke sab ne poocha kahan se liya!"</p>
+      <b>Mahnoor Ali</b><br><small style="color:#888">Islamabad • Custom Teddy Bear</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★☆ <span style="color:#888;font-size:13px">4.5</span></div>
+      <p style="font-size:14px;margin:8px 0">"Granny Cardigan ki fitting perfect thi. Wool bhi achi wali hai. Bas thora wait karna para kyunki handmade tha, lekin worth it tha."</p>
+      <b>Hira Malik</b><br><small style="color:#888">Rawalpindi • Granny Cardigan</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★★</div>
+      <p style="font-size:14px;margin:8px 0">"Rose Tote Bag daily use ke liye liya tha. Strong hai aur design boht pretty hai. Sab ko pasand aaya."</p>
+      <b>Zainab Ahmed</b><br><small style="color:#888">Faisalabad • Rose Tote Bag</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+    <div class="box" style="margin:0;text-align:left">
+      <div style="color:#ff9f1a;font-size:18px">★★★★☆ <span style="color:#888;font-size:13px">4.5</span></div>
+      <p style="font-size:14px;margin:8px 0">"Crochet Flower Bouquet gift ke liye order kiya tha. Meri friend ko boht pasand aaya, fresh flowers se zyada acha laga kyunki ye kabhi kharab nahi hoga."</p>
+      <b>Amna Siddiqui</b><br><small style="color:#888">Multan • Flower Bouquet</small><br><small style="color:green">✔ Verified Order</small>
+    </div>
+  </div>
+  <p style="text-align:center;color:#888;margin-top:15px;font-size:13px">4.8 / 5 Average Rating • Based on 120+ Orders</p>
+</div>
+
+<div class="container" id="contact">
+  <div class="box">
+    <h2>Contact Us</h2>
+    <p>Have a question? Message us anytime, we reply within 1 hour.</p>
+    <p><b>WhatsApp:</b> +92 321 1223694<br><b>Email:</b> rosecrochet01@gmail.com<br><b>Instagram:</b> <a href="https://instagram.com/rose_kroshia" target="_blank">@rose_kroshia</a><br><b>Delivery:</b> All Over Pakistan | <b>Payment:</b> Advance Payment - JazzCash / Easypaisa / Bank Transfer</p>
+    <input id="msgName" placeholder="Your Name">
+    <input id="msgPhone" placeholder="Your Phone">
+    <textarea id="msgText" rows="3" placeholder="Your Message..."></textarea>
+    <button class="btn" style="padding:12px 25px" onclick="sendMsg()">Send Message on WhatsApp</button>
+  </div>
+</div>
+
+<div id="cartDrawer">
+  <h2>Your Cart 🛒</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal" style="margin:15px 0">Total: Rs. 0</h3>
+  <h3>Checkout Details</h3>
+  <input id="cName" placeholder="Your Full Name">
+  <input id="cPhone" placeholder="Phone Number">
+  <input id="cAddress" placeholder="Full Address + City">
+  <h3 style="margin-top:10px">Payment Method - Advance Payment Only</h3>
+  <select id="cPayment">
+    <option value="JazzCash">JazzCash</option>
+    <option value="Easypaisa">Easypaisa</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+  </select>
+  <div class="notice">🔒 Payment details (account number) will be shared on WhatsApp after order confirmation. Please do not send payment before confirmation. Your order will start after payment.</div>
+  <button class="btn" style="width:100%;padding:12px" onclick="placeOrder()">Confirm Order</button>
+  <button class="btn btn2" style="width:100%;padding:10px" onclick="toggleCart()">Close</button>
+  <p style="font-size:12px;color:#888;margin-top:10px">Your order will be sent on WhatsApp and saved in our system.</p>
+</div>
+
+<footer>
+  <img src="https://scontent.cdninstagram.com/v/t51.2885-19/251938320_1583435765325657_5881309360928456026_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=108&ig_cache_key=GBBGBA9ZH1FeIKAFAFr9UQi0m55RbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=-VoxIfZcom4Q7kNvwFdl7f6&_nc_oc=AdpNJ--HCdVI6PFQBumXZWB9bs-X-ykccAHbCUz4e68nsp2R3cJGVa1xY_B40EUXPCXNVgj90ZlmvmoFVHByP-DM&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUIb5J3MshZyww1Lr5oZ_zRERgbowZCPXoz7Nwdn1Kdgw&oe=6B24C473" alt="Logo">
+  <p>🌹 Rose_Crochet | Handmade with Love</p>
+  <p><a href="#home">Home</a> | <a href="#shop">Shop</a> | <a href="#about">About Us</a> | <a href="#custom">Custom Order</a> | <a href="#request">Request Any Item</a> | <a href="#reviews">Reviews</a> | <a href="#contact">Contact</a></p>
+  <p>WhatsApp: +92 321 1223694 | Email: <a href="mailto:rosecrochet01@gmail.com">rosecrochet01@gmail.com</a></p>
+  <p>Instagram: <a href="https://instagram.com/rose_kroshia">@rose_kroshia</a></p>
+  <p>Advance Payment Only | © 2026 Rose_Crochet - All Rights Reserved</p>
+</footer>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx0o_3I_L4CmMo3ky0KMOHYdFHDsqGGx9tB1EdXbZJCxq2E5STaWbMEdhX3-3cT7sg1/exec";
+const products = [
+  {name:"Rose Shawl",price:4500,cat:"Shawls",img:"https://i.pinimg.com/1200x/d8/86/82/d88682556b3244218792494d837ad035.jpg"},
+  {name:"Classic Winter Shawl",price:3800,cat:"Shawls",img:"https://i.pinimg.com/736x/76/61/7a/76617a3916ba980b2d045ca866713ad3.jpg"},
+  {name:"Granny Square Stole",price:4200,cat:"Shawls",img:"https://i.pinimg.com/736x/8d/6f/5f/8d6f5f8a38bfde4e4f101230a32a3679.jpg"},
+  {name:"Ladies Crochet Sweater",price:6800,cat:"Sweaters",img:"https://i.pinimg.com/736x/6a/4e/22/6a4e22de347084e94cd64d4660f2c78c.jpg"},
+  {name:"Granny Cardigan",price:7500,cat:"Sweaters",img:"https://i.pinimg.com/736x/47/0e/41/470e41a5cce51683197e3b55b4390038.jpg"},
+  {name:"Kids Sweater",price:3800,cat:"Sweaters",img:"https://i.pinimg.com/736x/ad/5b/18/ad5b18cd752d98e12c146f940c9823da.jpg"},
+  {name:"Baby Set",price:3200,cat:"Baby",img:"https://i.pinimg.com/736x/59/24/09/592409bd48dd744cd79b424db7788b2f.jpg"},
+  {name:"Baby Blanket Set",price:5200,cat:"Baby",img:"https://i.pinimg.com/736x/5d/81/d3/5d81d3b2ac8ae3a26c70d593bf3d66bf.jpg"},
+  {name:"Baby Bear Cap Set",price:2400,cat:"Baby",img:"https://i.pinimg.com/1200x/9d/dc/df/9ddcdf6e6cb74e076f3965d668ecd4b4.jpg"},
+  {name:"Granny Square Bag",price:3800,cat:"Bags",img:"https://i.pinimg.com/736x/ab/d3/17/abd317cb3e03e6496bbd009a37d41591.jpg"},
+  {name:"Rose Tote Bag",price:4200,cat:"Bags",img:"https://i.pinimg.com/1200x/5d/72/a2/5d72a243678d7ff5f62cb6d4789e6936.jpg"},
+  {name:"Rose Hand Bag",price:3900,cat:"Bags",img:"https://i.pinimg.com/736x/22/30/80/22308023913d4ceba188d21d9cd049c6.jpg"},
+  {name:"Crochet Keychains",price:750,cat:"Accessories",img:"https://i.pinimg.com/736x/bd/9c/fb/bd9cfb8b05d8860a060c2a4b83a4bdb8.jpg"},
+  {name:"Flower Scrunchie",price:650,cat:"Accessories",img:"https://i.pinimg.com/736x/3d/ab/a3/3daba3e59c663ec3971a9a4c4ca1c380.jpg"},
+  {name:"Gloves",price:1600,cat:"Accessories",img:"https://i.pinimg.com/736x/bf/11/32/bf11321ade8a0ecc7d6b4c63d860d0ad.jpg"},
+  {name:"Rose Coaster Set (4 pcs)",price:1800,cat:"Accessories",img:"https://i.pinimg.com/1200x/32/f8/c5/32f8c5fa6c47ce91f6d3fbf79020092d.jpg"},
+  {name:"Crochet Flower Bouquet",price:3500,cat:"Accessories",img:"https://i.pinimg.com/236x/83/41/8e/83418e1ee1da67c2e7074ffd150dcdfc.jpg"},
+];
+let cart = [];
+function render(list){
+  const grid = document.getElementById('products');
+  grid.innerHTML = "";
+  list.forEach((p)=>{
+    let idx = products.indexOf(p);
+    grid.innerHTML += `<div class="card"><img src="${p.img}"><div class="card-body"><small style="color:#999">${p.cat}</small><h3>${p.name}</h3><div class="price">Rs. ${p.price.toLocaleString()}</div><button class="btn" onclick="addToCart(${idx})">Add to Cart</button><button class="btn btn2" onclick="quickOrder(${idx})">Order Now</button></div></div>`;
+  });
+}
+function filterCat(c,btn){
+  document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(c=='All') render(products); else render(products.filter(p=>p.cat==c));
+}
+function addToCart(i){ cart.push(products[i]); updateCart(); toggleCart(true); }
+function quickOrder(i){ let p=products[i]; window.open(`https://wa.me/923211223694?text=I want to order ${p.name} - Rs. ${p.price}`); }
+function toggleCart(open){ let d=document.getElementById('cartDrawer'); if(open) d.classList.add('open'); else d.classList.toggle('open'); }
+function updateCart(){
+  document.getElementById('cartCount').innerText = cart.length;
+  let html=""; let total=0;
+  cart.forEach((p,idx)=>{ total+=p.price; html+=`<div class="cart-item"><span>${p.name} - Rs. ${p.price}</span><span onclick="cart.splice(${idx},1);updateCart()" style="cursor:pointer;color:red">✖</span></div>`; });
+  document.getElementById('cartItems').innerHTML = html || "Your cart is empty";
+  document.getElementById('cartTotal').innerText = "Total: Rs. " + total.toLocaleString();
+}
+function placeOrder(){
+  let name=document.getElementById('cName').value; let phone=document.getElementById('cPhone').value; let address=document.getElementById('cAddress').value; let payment=document.getElementById('cPayment').value;
+  if(!name||!phone||!address){ alert("Please enter your Name, Phone and Address"); return; }
+  if(cart.length==0){ alert("Your cart is empty!"); return; }
+  let total=cart.reduce((s,p)=>s+p.price,0);
+  let orderText=cart.map(p=>p.name+" - Rs."+p.price).join(", ") + " | Payment: " + payment + " (Advance)";
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name,phone,address,order:orderText,total})});
+  let msg=`NEW ORDER - Rose_Crochet%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0AOrder: ${orderText}%0ATotal: Rs. ${total}%0APayment Method: ${payment} (Advance Payment)`;
+  window.open(`https://wa.me/923211223694?text=${msg}`);
+  alert("Order Received! Thank you. We will share payment details on WhatsApp. Your order will start after advance payment confirmation.");
+  cart=[]; updateCart();
+}
+function sendMsg(){
+  let n=document.getElementById('msgName').value; let ph=document.getElementById('msgPhone').value; let t=document.getElementById('msgText').value;
+  if(!n||!t){ alert("Please enter your Name and Message"); return; }
+  window.open(`https://wa.me/923211223694?text=Hi Rose_Crochet! Name: ${n} Phone: ${ph} Message: ${t}`);
+}
+function sendRequest(){
+  let n=document.getElementById('rName').value; let ph=document.getElementById('rPhone').value; let item=document.getElementById('rItem').value;
+  let color=document.getElementById('rColor').value; let size=document.getElementById('rSize').value; let link=document.getElementById('rLink').value; let budget=document.getElementById('rBudget').value; let det=document.getElementById('rDetails').value;
+  if(!n||!ph||!item){ alert("Please fill Name, Phone and What do you want us to make?"); return; }
+  let orderText = `CUSTOM REQUEST - Item: ${item}, Colour: ${color}, Size: ${size}, Link: ${link}, Budget: ${budget}, Details: ${det}`;
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:JSON.stringify({name:n,phone:ph,address:"Custom Request",order:orderText,total:0})});
+  let msg=`NEW CUSTOM REQUEST - Rose_Crochet%0AName: ${n}%0APhone: ${ph}%0AItem: ${item}%0AColour: ${color}%0ASize: ${size}%0ADesign Link: ${link}%0ABudget: ${budget}%0ADetails: ${det}`;
+  window.open(`https://wa.me/923211223694?text=${msg}`);
+  alert("Request Sent! Thank you. We will reply on WhatsApp with price and delivery time.");
+}
+render(products); updateCart();
+</script>
+</body>
+</html>
